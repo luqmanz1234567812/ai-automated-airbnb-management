@@ -1,0 +1,25 @@
+agent: ./agent.md
+environment_id: ../chief-of-staff/environment.yaml
+vault_ids: [YOUR_VAULT_ID]
+resources:
+  - ../chief-of-staff/memory_store-business.yaml
+budget: {type: limit, max_list_cost: {amount: "800", currency: USD}}   # $8.00 cap per run
+schedule: {type: cron, expression: "40 6 1 * *", timezone: America/Los_Angeles}
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Produce this month's market report for the co-hosting business, save it to
+      /mnt/memory/business/market.md, log the run, and email it to the owner.
+    max_iterations: 2
+    rubric:
+      type: text
+      content: |
+        # Starter rubric - tune as you learn what you want
+        1. Opens with a one-line recommendation (or "keep current market") and the single action the owner must take.
+        2. If no market is chosen yet: compares at least 5 US markets in one table (rules, permit, listings estimate, seasonality, cleaner availability, verdict).
+        3. Every short-term-rental rule cited links to an official city/county/state page, or is explicitly marked "unverified".
+        4. States whether non-primary-residence rentals are allowed in each market covered.
+        5. Numbers that are estimates are labelled as estimates, with their source.
+        6. /mnt/memory/business/market.md was written with today's date.
+        7. A dated line was appended to /mnt/memory/business/log.md.
+        8. The email was sent to owner_email only (or the failure is reported with the full text).

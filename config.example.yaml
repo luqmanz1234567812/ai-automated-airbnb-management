@@ -1,0 +1,48 @@
+# Copy to config.yaml and fill in. Never commit config.yaml (it holds passwords).
+
+owner:
+  name: "Your Name"
+  email: "you@example.com"          # daily report + escalations go here
+
+# safety switches
+autopilot:
+  dry_run: true                      # true = log everything, send NOTHING. Flip to false when you trust it.
+  auto_send_replies: true            # send AI replies to guests on their own when confident...
+  min_confidence: 0.85               # ...and confidence is at least this; otherwise you get a draft by email
+  poll_minutes: 5
+
+# Mailbox that receives Airbnb notification emails (a dedicated Gmail works well).
+# Gmail: turn on 2-step verification and create an "App password" for this.
+email:
+  imap_host: "imap.gmail.com"
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  username: "yourrentals@gmail.com"
+  password_env: "HOSTPILOT_EMAIL_PASSWORD"   # name of the environment variable holding the app password
+
+properties:
+  - id: "beach-house"
+    name: "Sunny Beach House"
+    ical_url: "https://www.airbnb.com/calendar/ical/XXXXXXXX.ics?s=YYYYYYYY"   # Listing > Availability > Sync calendars > Export
+    address: "123 Ocean Ave, Example City"
+    check_in_time: "16:00"
+    check_out_time: "10:00"
+    max_guests: 6
+    base_price: 180
+    min_price: 120
+    max_price: 400
+    cleaning_minutes: 180
+    cleaners:
+      - name: "Maria"
+        email: "maria.cleaning@example.com"
+    # Everything the AI may tell guests. Anything not here, it will not invent.
+    guide: |
+      Wi-Fi: network "SunnyBeach", password "seashells123".
+      Door: keypad, code is the last 4 digits of the guest's phone number (sent by Airbnb).
+      Parking: 2 spaces in the driveway. No street parking after 10pm.
+      Trash: bins on the side of the house, pickup Tuesday mornings.
+      Beach: 3-minute walk, beach towels in the hall closet.
+      Checkout: start the dishwasher, leave towels in the bathtub, lock the door.
+      Nearby: grocery store (FreshMart) 5 min drive; best coffee at Driftwood Cafe.
+    house_rules: |
+      No parties or events. No smoking. Pets not allowed. Quiet hours 10pm-8am.

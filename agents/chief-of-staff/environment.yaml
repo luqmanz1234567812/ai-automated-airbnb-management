@@ -1,0 +1,4 @@
+# Shared by all three agents. Unrestricted so the researchers can read the open web;
+# the email key below is still only ever sent to api.resend.com.
+name: airbnb-ai-team
+config: {type: cloud, networking: {type: unrestricted}}

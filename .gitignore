@@ -1,0 +1,11 @@
+/config.yaml
+/data/
+/demo_data/
+__pycache__/
+.venv/
+team_state.json
+
+# Private values (owner email, postal address)
+*.local.md
+.env
+node_modules/

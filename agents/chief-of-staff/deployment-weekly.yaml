@@ -1,0 +1,13 @@
+agent: ./agent.md
+environment_id: ./environment.yaml
+vault_ids: [YOUR_VAULT_ID]
+resources:
+  - ./memory_store-business.yaml
+budget: {type: limit, max_list_cost: {amount: "200", currency: USD}}   # $2.00 cap per run
+schedule: {type: cron, expression: "20 8 * * 1", timezone: America/Los_Angeles}   # Mondays 8:20, after sales
+initial_events:
+  - type: user.message
+    content:
+      - type: text
+        text: |
+          Write and email this week's plan for the owner, then log the run.

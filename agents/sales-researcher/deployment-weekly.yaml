@@ -1,0 +1,26 @@
+agent: ./agent.md
+environment_id: ../chief-of-staff/environment.yaml
+vault_ids: [YOUR_VAULT_ID]
+resources:
+  - ../chief-of-staff/memory_store-business.yaml
+budget: {type: limit, max_list_cost: {amount: "800", currency: USD}}   # $8.00 cap per run
+schedule: {type: cron, expression: "10 7 * * 1", timezone: America/Los_Angeles}   # Mondays 7:10
+initial_events:
+  - type: user.define_outcome
+    description: |
+      Find this week's new owner prospects in the business's market, add them to
+      /mnt/memory/business/pipeline.md, draft a first message for each, log the run and
+      email the owner the report.
+    max_iterations: 2
+    rubric:
+      type: text
+      content: |
+        # Starter rubric - tune as you learn what you want
+        1. Lists close to the weekly_outreach_target of prospects that were not already in pipeline.md (or explains why fewer).
+        2. Every prospect has a source link and a contact the person or business published for business enquiries; no guessed emails, no personal data from people-search sites.
+        3. Every draft is under 90 words, names one specific observation about that prospect, and makes no false claims.
+        4. Nobody marked do_not_contact, signed or lost was drafted again.
+        5. No draft was sent to any prospect, and no Airbnb messaging was used.
+        6. pipeline.md has a row with status drafted for every prospect in the email.
+        7. A dated line was appended to /mnt/memory/business/log.md.
+        8. The report email was sent to owner_email only (or the failure is reported with the full text).

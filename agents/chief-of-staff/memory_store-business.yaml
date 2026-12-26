@@ -1,0 +1,6 @@
+name: business
+description: >
+  The co-hosting business's shared files. settings.md (owner's email, chosen market, fees),
+  playbook.md (offer, rules, outreach scripts), market.md (latest market research),
+  pipeline.md (every owner prospect and their status), log.md (one dated line per run of
+  every agent). Read settings.md and playbook.md first in every run.

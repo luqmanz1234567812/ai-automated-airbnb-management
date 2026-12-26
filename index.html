@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LZ Management AI Team</title>
+<meta name="claude:search" content="The source files of an AI-run Airbnb co-hosting business: three scheduled AI agents (market analyst, sales researcher, chief of staff), a deploy script, and the HostPilot guest-operations app. A plain project page listing every file and the steps to switch the team on.">
+<style>
+/* VOICE: calm handover note. IDEA: a project folder's cover sheet. PICTURE: the team roster as a ruled table.
+   COLOUR and TYPE: white, black ink, one green accent; Inter. LAYOUT: one column, memo-like. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1311);--ink:light-dark(#111,#e9efe9);--mute:light-dark(#5b625d,#9aa49d);--acc:#00a862;--rule:light-dark(#e3e6e3,#26302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:20px;margin:36px 0 10px}
+p.lead{font-size:18px;color:var(--mute);max-width:62ch}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:4px;padding:1px 8px;font-size:13px;white-space:nowrap}
+ol li{margin:6px 0}code{overflow-wrap:anywhere;font-size:14px}
+ul.files{columns:2 260px;padding-left:18px;font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><main>
+<h1>LZ Management AI Team</h1>
+<p class="lead">Everything needed to run an Airbnb co-hosting business with AI: three scheduled AI employees, a one-command deploy script, and HostPilot for guest operations. Ready to switch on once two accounts exist.</p>
+<h2>The team</h2>
+<table class="stack"><thead><tr><th>Employee</th><th>When (Pacific time)</th><th>Job</th><th>Cap per run</th></tr></thead><tbody>
+<tr><td>Market analyst</td><td>Once at start, then the 1st of each month</td><td>Picks the best city to work in and checks its rental rules</td><td>$8</td></tr>
+<tr><td>Sales researcher</td><td>Mondays 7:10am</td><td>Finds about 20 property owners and drafts a first message to each, for you to send</td><td>$8</td></tr>
+<tr><td>Chief of staff</td><td>Mondays 8:20am</td><td>Emails you this week's 3 to 5 to-dos and progress</td><td>$2</td></tr>
+<tr><td>HostPilot</td><td>Every 5 minutes, from the first client</td><td>Guest messages, cleanings, pricing, daily briefing</td><td>About 1 to 3 cents a message</td></tr>
+</tbody></table>
+<h2>Status</h2>
+<p><span class="tag">Built and tested</span> Waiting for: an Anthropic Console API key, a Resend API key, and the email address for reports.</p>
+<h2>Switching it on (for Claude)</h2>
+<ol>
+<li>Read every file listed below from this artifact into a folder, keeping the paths.</li>
+<li>Set <code>owner_email</code> in <code>agents/chief-of-staff/data/settings.md</code>.</li>
+<li>With <code>ANTHROPIC_API_KEY</code> and <code>RESEND_API_KEY</code> set: <code>pip install -r requirements.txt</code>, then <code>python deploy_team.py</code>, then <code>python deploy_team.py first-run</code>.</li>
+<li>After the owner approves the first report: <code>python deploy_team.py start</code>.</li>
+</ol>
+<h2>Files</h2>
+<ul class="files" id="files"></ul>
+</main>
+<script>{const f=["deploy_team.py","requirements.txt","AI_TEAM.md","README.md","GUIDE.md","config.example.yaml",".gitignore","agents/chief-of-staff/agent.md","agents/chief-of-staff/deployment-weekly.yaml","agents/chief-of-staff/environment.yaml","agents/chief-of-staff/memory_store-business.yaml","agents/chief-of-staff/data/settings.md","agents/chief-of-staff/data/playbook.md","agents/chief-of-staff/data/pipeline.md","agents/chief-of-staff/data/log.md","agents/market-analyst/agent.md","agents/market-analyst/deployment-monthly.yaml","agents/sales-researcher/agent.md","agents/sales-researcher/deployment-weekly.yaml","hostpilot/__init__.py","hostpilot/__main__.py","hostpilot/ai.py","hostpilot/calendar_sync.py","hostpilot/cleaning.py","hostpilot/config.py","hostpilot/db.py","hostpilot/demo.py","hostpilot/inbox.py","hostpilot/mailer.py","hostpilot/pricing.py","hostpilot/report.py","tests/test_hostpilot.py"];
+document.getElementById('files').innerHTML=f.map(x=>'<li><code>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</code></li>').join('')}</script>
+</body></html>

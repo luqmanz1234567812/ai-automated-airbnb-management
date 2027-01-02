@@ -25,3 +25,4 @@
 2026-12-29: no replies; 3 Ridgecrest mobile-home posts skipped; no BEST; no cold emails (no published emails found).
 2026-12-30: no replies; no new seller posts; no BEST; no cold emails.
 2026-12-31: no replies; 1 mobile-home post + 2 land ads skipped; no BEST; no cold emails.
+2027-01-01: no replies; no new seller posts; no BEST; no cold emails (holiday).
